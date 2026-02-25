@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Nadya Febriyanti 🎉</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Dancing+Script:wght@700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+font-family:'Poppins',sans-serif;
+color:white;
+background:#000;
+}
+
+/* 🌌 CANVAS FULLSCREEN */
+canvas{
+position:fixed;
+top:0;
+left:0;
+}
+
+/* 🌟 Content */
+.container{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+text-align:center;
+z-index:10;
+}
+
+h1{
+font-family:'Playfair Display',serif;
+font-size:3em;
+letter-spacing:2px;
+}
+
+.name{
+font-family:'Dancing Script',cursive;
+font-size:4em;
+color:#ff9bd3;
+margin:15px 0;
+text-shadow:0 0 20px #ff4da6,0 0 40px #ff1493;
+animation:glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes glow{
+from{filter:brightness(1)}
+to{filter:brightness(1.3)}
+}
+
+.message{
+margin-top:20px;
+font-size:1.2em;
+opacity:0;
+animation:fadeIn 3s ease 2s forwards;
+}
+
+@keyframes fadeIn{
+to{opacity:1}
+}
+
+button{
+margin-top:30px;
+padding:15px 40px;
+border:none;
+border-radius:50px;
+background:linear-gradient(45deg,#ff4da6,#ff1493);
+color:white;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+box-shadow:0 0 15px #ff1493;
+}
+
+button:hover{
+transform:scale(1.1);
+box-shadow:0 0 30px #ff1493;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<div class="container">
+<h1>🎉 Happy Birthday 🎂</h1>
+<div class="name">Nadya Febriyanti</div>
+<div class="message">
+Selamat ulang tahun naddd!🥳
+Semoga panjang umur, sehat selalu, rezekinya ngalir terus yang banyak
+Semoga makin dewasa Yang penting jangan tambah tua tapi tambah tinggi juga
+ohh iya 1 lagi hubungannya langgeng terus ya wkwkw eh iya 1 lagi jangan lupa 5 waktu nya
+jangn lupa persenannya
+</div>
+<button onclick="launchFirework()">Rayakan 🎆</button>
+</div>
+
+<script>
+const canvas=document.getElementById("bg");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let stars=[];
+let shootingStars=[];
+let particles=[];
+
+/* ⭐ STAR FIELD */
+for(let i=0;i<350;i++){
+stars.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+size:Math.random()*2,
+opacity:Math.random(),
+speed:Math.random()*0.05
+});
+}
+
+/* 🌠 Shooting Star */
+function createShootingStar(){
+shootingStars.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height/2,
+length:Math.random()*80+50,
+speed:10,
+opacity:1
+});
+}
+setInterval(createShootingStar,4000);
+
+/* 🎆 Firework */
+class Particle{
+constructor(x,y,color){
+this.x=x;
+this.y=y;
+this.color=color;
+this.radius=Math.random()*2+2;
+this.angle=Math.random()*2*Math.PI;
+this.speed=Math.random()*6+2;
+this.alpha=1;
+this.decay=0.015;
+}
+update(){
+this.x+=Math.cos(this.angle)*this.speed;
+this.y+=Math.sin(this.angle)*this.speed;
+this.alpha-=this.decay;
+}
+draw(){
+ctx.globalAlpha=this.alpha;
+ctx.beginPath();
+ctx.arc(this.x,this.y,this.radius,0,Math.PI*2);
+ctx.fillStyle=this.color;
+ctx.fill();
+ctx.globalAlpha=1;
+}
+}
+
+function launchFirework(){
+let x=Math.random()*canvas.width;
+let y=Math.random()*canvas.height/2;
+let colors=["#ff4da6","#ffd700","#00eaff","#ffffff","#ff1493"];
+for(let i=0;i<150;i++){
+particles.push(new Particle(x,y,colors[Math.floor(Math.random()*colors.length)]));
+}
+}
+
+/* 🎨 Aurora Effect */
+function drawAurora(){
+let gradient=ctx.createLinearGradient(0,0,canvas.width,canvas.height);
+gradient.addColorStop(0,"rgba(255,0,150,0.05)");
+gradient.addColorStop(0.5,"rgba(0,255,255,0.05)");
+gradient.addColorStop(1,"rgba(0,0,255,0.05)");
+ctx.fillStyle=gradient;
+ctx.fillRect(0,0,canvas.width,canvas.height);
+}
+
+/* 🎬 Animation Loop */
+function animate(){
+ctx.fillStyle="rgba(0,0,20,0.3)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+drawAurora();
+
+/* Stars */
+stars.forEach(s=>{
+ctx.globalAlpha=s.opacity;
+ctx.fillStyle="white";
+ctx.fillRect(s.x,s.y,s.size,s.size);
+s.opacity+=s.speed;
+if(s.opacity>=1||s.opacity<=0)s.speed*=-1;
+});
+ctx.globalAlpha=1;
+
+/* Shooting Stars */
+shootingStars.forEach((s,i)=>{
+ctx.strokeStyle="white";
+ctx.lineWidth=2;
+ctx.beginPath();
+ctx.moveTo(s.x,s.y);
+ctx.lineTo(s.x-s.length,s.y+s.length);
+ctx.stroke();
+s.x+=s.speed;
+s.y+=s.speed;
+s.opacity-=0.02;
+if(s.opacity<=0)shootingStars.splice(i,1);
+});
+
+/* Fireworks */
+particles.forEach((p,i)=>{
+if(p.alpha<=0){
+particles.splice(i,1);
+}else{
+p.update();
+p.draw();
+}
+});
+
+requestAnimationFrame(animate);
+}
+animate();
+
+/* Responsive */
+window.addEventListener("resize",()=>{
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+});
+</script>
+
+</body>
+</html>
